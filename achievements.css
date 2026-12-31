@@ -1,0 +1,28 @@
+.ach{background:var(--ivory);padding:var(--gap) var(--pad)}.ach h2{margin-bottom:56px}
+.saksham{--t:#e4efdc}.kakori{--t:#f8e5d2}.swachh{--t:#dfeee9}.mural{--t:#e9e4ee}
+.show+.show{margin-top:clamp(64px,9vw,140px)}
+.open{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;width:100%;padding:0}
+.cover{position:relative;display:block;grid-column:1/9;grid-row:1;padding:clamp(12px,2.5vw,36px);background:var(--t)}.cover img{width:100%;box-shadow:var(--lift);transition:transform .8s}.open:hover img{transform:scale(1.02)}
+.cover em{display:block;font:italic 1.05rem var(--serif);color:var(--soft);padding-top:12px}
+.say{grid-column:8/13;grid-row:1;position:relative;background:#fbf9f6ee;padding:clamp(20px,3vw,40px);box-shadow:var(--lift)}.say>span{display:block}
+.num,.meta{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}.name{font:400 clamp(1.7rem,3.2vw,2.8rem)/1.05 var(--serif);margin:14px 0}.lede{margin:14px 0 24px}.say .link{display:inline-block}
+.kakori .cover{grid-column:6/13;border-radius:4px 120px 4px 4px}.kakori .say{grid-column:1/7}.kakori .cover em{text-align:right}
+.plate{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;aspect-ratio:4/3;border:1px solid #fff;outline:1px solid #5a46382e;outline-offset:-16px}.plate strong{font:400 clamp(5rem,14vw,11rem)/1 var(--serif);color:#2f2b2999}.plate i{font:italic 1.15rem var(--serif);color:var(--soft)}
+.swachh .plate{aspect-ratio:4/5}.swachh .cover{grid-column:1/7;border-radius:999px 999px 0 0}.swachh .say{grid-column:6/12;align-self:end;margin-bottom:32px}
+.mural .cover{grid-column:1/13}.mural .plate{aspect-ratio:21/9}.mural .say{grid-column:2/9;grid-row:2;margin-top:-32px}.mural .plate{padding-bottom:56px}
+.room-view{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:env(safe-area-inset-top) var(--pad) env(safe-area-inset-bottom);background:linear-gradient(var(--t),#fbf9f6 520px) #fbf9f6;color:var(--ink);overflow:auto}
+.room-view>.bar{position:sticky;top:0;z-index:2;background:var(--t);margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}
+.inside{max-width:960px;margin:auto;padding:32px 0 48px}.inside h3{font:400 clamp(2.2rem,5vw,4rem)/1.05 var(--serif);margin-bottom:28px}.story{font:1.45rem/1.55 var(--serif);max-width:44ch}.story p{margin-bottom:14px}
+.inside section{border-top:1px solid #5a463826;margin-top:48px;padding-top:24px}.inside h4{font:italic 500 1.8rem var(--serif);margin-bottom:20px}.inside figcaption,.cert p{font:italic 1.1rem var(--serif);padding-top:10px}
+.pics{columns:2 300px;column-gap:20px}.pics figure{break-inside:avoid;margin-bottom:20px}.shot{display:block;width:100%;padding:0}.shot img,.inside video{width:100%;box-shadow:var(--lift)}.inside video{aspect-ratio:848/478;background:#000}
+.inside dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px}.inside dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}.inside dd{font:1.25rem/1.3 var(--serif)}
+.cert{max-width:420px}.step{display:flex;justify-content:space-between;gap:16px;margin-top:56px}.step button{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:14px 0;border-bottom:1px solid var(--accent)}
+.shots img{margin:0 auto;max-width:100%;max-height:calc(100vh - 110px);width:auto}
+@media(max-width:760px){.open{display:block}.say{padding:22px 0 0;background:none;box-shadow:none;margin:0!important}.mural .plate{aspect-ratio:4/3}.swachh .plate{aspect-ratio:1}.inside dl{grid-template-columns:1fr}}
+.cover img{max-height:80vh;object-fit:contain}
+.opening{font:italic 1.35rem/1.5 var(--serif);color:var(--soft);max-width:44ch;margin-bottom:28px}.lead-shot{margin-bottom:36px}.lead-shot img{max-height:72vh;width:auto;max-width:100%;margin:auto}
+.room-view[open]{animation:diffuse .7s ease}@keyframes diffuse{from{opacity:0;filter:blur(8px) brightness(1.15)}}
+.inside>*{animation:lift .8s both}.inside>:nth-child(3){animation-delay:.12s}.inside>:nth-child(4){animation-delay:.24s}@keyframes lift{from{opacity:0;translate:0 18px}}
+.glint{position:fixed;font-style:normal;color:#c9a46a;opacity:0;pointer-events:none;animation:glint 2.6s ease-out}@keyframes glint{40%{opacity:.8}to{opacity:0;translate:0 -40px}}
+.show .cover.paper{border-radius:4px}.swachh .cover.paper{grid-column:1/8}.mural .cover.paper{grid-column:3/11}
+.open:has(.paper) .say{grid-column:8/13;align-self:center;margin:0 0 0 24px}.mural .open:has(.paper) .say{grid-column:3/11;grid-row:2;margin:0;text-align:left}

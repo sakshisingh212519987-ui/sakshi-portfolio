@@ -1,0 +1,31 @@
+/* Enchanted layer. Remove its two tags in index.html to restore the plain gallery. */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&display=swap');
+.hero,.about,.contact,.top>h2,footer{position:relative}
+.about,.edu,.contact{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
+.about{background-image:var(--grain),radial-gradient(circle at 10% 20%,#fff8,transparent 35%),radial-gradient(circle at 90% 75%,#e4e0f566,transparent 40%)}
+.edu{background-image:var(--grain),radial-gradient(circle at 85% 20%,#dfeaf266,transparent 40%)}
+.contact{background-image:var(--grain),radial-gradient(circle at 20% 30%,#f6dfe066,transparent 40%),radial-gradient(circle at 80% 70%,#fff9,transparent 35%)}
+.about,.edu,.contact{animation:drift 24s ease-in-out infinite alternate;background-size:160px,120% 120%,130% 130%}
+@keyframes drift{to{background-position:0 0,100% 60%,0 100%}}
+.fx{position:absolute;z-index:3;width:44px;height:44px;display:grid;place-items:center;font-size:22px;color:#b4877f;opacity:.7;animation:float 9s ease-in-out infinite alternate}
+.fx:hover,.fx:focus-visible{opacity:1;animation-play-state:paused}.fx svg{width:30px;height:30px}
+@keyframes float{to{transform:translate(5px,-8px) rotate(6deg)}}
+.wing{transform-origin:15px 15px;animation:flap 1.8s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleX(.6)}}
+.petal{position:absolute;width:11px;height:16px;border-radius:80% 0;background:#e8bfc0;opacity:.4;pointer-events:none;animation:float 11s ease-in-out infinite alternate}
+#note{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 0;width:min(360px,88vw);z-index:20;background:#fffdf9;border:1px solid var(--line);box-shadow:var(--lift);padding:18px 22px;font:1.35rem/1.4 Caveat,cursive;text-align:center}
+.art{position:relative;isolation:isolate;transition:translate .5s}
+.art::before{content:'';position:absolute;inset:-18px -16px 8%;z-index:-1;background:radial-gradient(closest-side,#fff1cf,#fff1cf00);opacity:0;transition:opacity .6s;pointer-events:none}
+.art:hover::before,.art:focus-visible::before{opacity:1}.art:hover img{transform:translateY(-6px) scale(1.02)}
+.link,.btn{transition:translate .3s,box-shadow .4s,opacity .3s}.btn:hover,.btn:focus-visible{box-shadow:0 0 0 5px #f1d5d066,0 0 28px #e3b6c4}
+nav div a{padding-block:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4Q15 1 30 3T59 2' fill='none' stroke='%2396594f'/%3E%3C/svg%3E") 0 100%/0 6px no-repeat;transition:background-size .5s}
+nav div a:hover,nav div a[aria-current]{background-size:100% 6px}
+.ink{padding-bottom:.12em;-webkit-mask:radial-gradient(closest-side,#000 70%,#0000) 50% 50%/0% 300% no-repeat;mask:radial-gradient(closest-side,#000 70%,#0000) 50% 50%/0% 300% no-repeat;transition:-webkit-mask-size 1.4s,mask-size 1.4s}.ink.on{-webkit-mask-size:320% 400%;mask-size:320% 400%}
+.sign{font:500 2.8rem Caveat,cursive;color:var(--accent);margin-top:18px;width:max-content;clip-path:inset(0 100% 0 0);transition:clip-path 2s}.sign.on{clip-path:inset(0)}
+.pal{display:flex;gap:10px;margin-top:8px}.pal i{width:30px;height:30px;border-radius:50% 45% 55% 48%;border:1px solid #0001}
+#dust{position:fixed;inset:0;pointer-events:none;z-index:15}
+.intro-on .hero>*{animation:rise .9s both}.intro-on .hero>.niche{animation-delay:.25s}.intro-on .hero>.intro,.intro-on .hero>.side{animation-delay:.5s}@keyframes rise{from{opacity:0;translate:0 14px}}
+.skip,.toggle{font:.72rem Figtree,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);cursor:pointer;background:none;border:0;padding:12px}
+.skip{position:fixed;right:12px;bottom:12px;z-index:20;background:var(--bg)}
+.nomagic .fx,.nomagic .petal,.nomagic #dust{display:none}.nomagic *{animation:none!important}.nomagic .ink,.nomagic .sign{mask:none;-webkit-mask:none;clip-path:none}
+@media(max-width:760px){.petal,.fx.extra-fx{display:none}.fx{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.ink,.sign{mask:none;-webkit-mask:none;clip-path:none}.petal{display:none}}
